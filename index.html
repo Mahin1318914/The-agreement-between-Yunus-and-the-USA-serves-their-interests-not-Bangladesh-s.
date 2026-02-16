@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Potential Negative Effects on Bangladesh’s Dairy Economy</title>
+
+  <!-- Chart.js (for graphs) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    :root{
+      --bg:#0b1220;
+      --panel:#101a2e;
+      --panel2:#0f1a33;
+      --text:#eaf0ff;
+      --muted:#a9b6d6;
+      --line:rgba(255,255,255,.12);
+      --danger:#ff4d4d;
+      --warn:#ffb020;
+      --ok:#2dd4bf;
+      --link:#9dd6ff;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+    }
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Liberation Sans", sans-serif;
+      background:
+        radial-gradient(1000px 600px at 20% -10%, rgba(45,212,191,.18), transparent 60%),
+        radial-gradient(900px 550px at 100% 0%, rgba(157,214,255,.16), transparent 55%),
+        radial-gradient(900px 700px at 40% 110%, rgba(255,77,77,.12), transparent 55%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.5;
+    }
+    a{ color:var(--link); text-decoration:none; }
+    a:hover{ text-decoration:underline; }
+
+    header{
+      position:sticky; top:0; z-index:20;
+      backdrop-filter: blur(10px);
+      background: rgba(11,18,32,.72);
+      border-bottom:1px solid var(--line);
+    }
+    .wrap{ max-width:1100px; margin:0 auto; padding: 18px 16px; }
+    .nav{
+      display:flex; align-items:center; gap:14px; flex-wrap:wrap;
+      justify-content:space-between;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      font-weight:700;
+    }
+    .dot{
+      width:12px; height:12px; border-radius:999px;
+      background: linear-gradient(135deg, var(--danger), var(--warn));
+      box-shadow: 0 0 0 4px rgba(255,77,77,.12);
+    }
+    .navlinks{
+      display:flex; gap:10px; flex-wrap:wrap;
+    }
+    .pill{
+      padding:8px 10px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      background: rgba(16,26,46,.6);
+      color:var(--text);
+      font-size:14px;
+    }
+
+    .hero{
+      padding: 22px 0 10px;
+    }
+    h1{
+      font-size: clamp(26px, 3.5vw, 44px);
+      line-height:1.15;
+      margin: 8px 0 10px;
+      letter-spacing:-.02em;
+    }
+    .sub{
+      color:var(--muted);
+      font-size: 16px;
+      max-width: 78ch;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+      margin: 16px 0 24px;
+    }
+    .card{
+      background: linear-gradient(180deg, rgba(16,26,46,.9), rgba(15,26,51,.75));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+      overflow:hidden;
+    }
+    .card h2, .card h3{ margin: 0 0 10px; }
+    .card h2{ font-size: 18px; }
+    .card h3{ font-size: 16px; color: var(--text); }
+    .muted{ color: var(--muted); }
+    .small{ font-size: 13px; color: var(--muted); }
+
+    .kpi{
+      display:flex; flex-direction:column; gap:6px;
+    }
+    .kpi .big{
+      font-size: 28px; font-weight: 800; letter-spacing:-.02em;
+    }
+    .tagrow{ display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+    .tag{
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(0,0,0,.15);
+    }
+    .tag.danger{ border-color: rgba(255,77,77,.35); background: rgba(255,77,77,.12); }
+    .tag.warn{ border-color: rgba(255,176,32,.35); background: rgba(255,176,32,.12); }
+    .tag.ok{ border-color: rgba(45,212,191,.35); background: rgba(45,212,191,.12); }
+
+    .col-12{ grid-column: span 12; }
+    .col-8{ grid-column: span 8; }
+    .col-6{ grid-column: span 6; }
+    .col-4{ grid-column: span 4; }
+    .col-3{ grid-column: span 3; }
+
+    @media (max-width: 960px){
+      .col-8,.col-6,.col-4,.col-3{ grid-column: span 12; }
+    }
+
+    .list{
+      margin:0;
+      padding-left: 18px;
+      color: var(--text);
+    }
+    .list li{ margin: 8px 0; }
+    .callout{
+      border-left: 4px solid rgba(255,176,32,.7);
+      padding: 10px 12px;
+      background: rgba(255,176,32,.10);
+      border-radius: 12px;
+    }
+
+    .controls{
+      display:flex; gap:10px; flex-wrap:wrap; align-items:end;
+      margin: 10px 0 0;
+    }
+    label{ font-size: 13px; color: var(--muted); display:block; margin-bottom:6px; }
+    input[type="range"]{ width: 220px; }
+    .ctrl{
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.12);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+    .ctrl b{ font-size: 14px; }
+    .btn{
+      cursor:pointer;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border:1px solid var(--line);
+      background: rgba(16,26,46,.85);
+      color: var(--text);
+      font-weight: 600;
+    }
+    .btn:hover{ filter: brightness(1.05); }
+    .btn:active{ transform: translateY(1px); }
+
+    footer{
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      padding: 20px 0 40px;
+    }
+
+    /* simple highlight for provision text */
+    .quote{
+      border: 1px solid var(--line);
+      background: rgba(0,0,0,.10);
+      border-radius: 14px;
+      padding: 12px 12px;
+      margin-top: 10px;
+      white-space: pre-wrap;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .quote .hl{
+      color: #ffffff;
+      font-weight:700;
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="brand">
+      <span class="dot"></span>
+      <span>Bangladesh Dairy Economy – Risk Dashboard</span>
+    </div>
+    <nav class="navlinks">
+      <a class="pill" href="#provisions">Provisions</a>
+      <a class="pill" href="#impacts">Impacts</a>
+      <a class="pill" href="#farmers">Farmers</a>
+      <a class="pill" href="#graphs">Graphs</a>
+      <a class="pill" href="#actions">What to Do</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Showing the negative effects on Bangladesh’s dairy economy</h1>
+    <p class="sub">
+      This page turns the provided text into an easy-to-understand public dashboard: what the provisions do, why they matter,
+      and how they can pressure local dairy farmers and public health safeguards.
+      <br><br>
+      <span class="small">
+        Note: The graphs below use adjustable, <b>scenario-based</b> numbers (not official statistics) so you can show “what could happen”
+        under different import-pressure levels. You can replace the sample data with real values anytime.
+      </span>
+    </p>
+  </section>
+
+  <section id="provisions" class="grid">
+    <div class="card col-12">
+      <h2>Text used (from your message)</h2>
+      <div class="quote">
+1. <span class="hl">Bangladesh shall not adopt or maintain a facility registration requirement</span> for imports of U.S. dairy products into Bangladesh. (1-C)
+
+2. Within 180 days... decrease the scope of HPAI regionalization... to a 10km zone... for live poultry... eggs... (1:8:2)
+
+3. The United States commits to establish a mechanism... for certain textile and apparel goods from Bangladesh to receive a zero reciprocal tariff rate... tied to exports of U.S. textile inputs... (5:3)
+
+And so on.......
+Provisions that are serious enough to put pressure on our economy, limit our international business opportunities, weaken local industries, and most crucially, create potential public health risks for our citizens.
+      </div>
+      <p class="muted" style="margin-top:10px">
+        The dairy-specific provision (#1) is the main driver here. The other items show broader bargaining pressure that can shift trade terms across sectors.
+      </p>
+    </div>
+  </section>
+
+  <section id="impacts" class="grid">
+    <div class="card col-4">
+      <div class="kpi">
+        <div class="muted">Primary dairy risk signal</div>
+        <div class="big">Lower oversight</div>
+        <div class="small">Removing facility registration can reduce ex-ante control over who ships dairy into Bangladesh.</div>
+        <div class="tagrow">
+          <span class="tag danger">Food safety risk</span>
+          <span class="tag warn">Regulatory leverage loss</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card col-4">
+      <div class="kpi">
+        <div class="muted">Primary economic risk signal</div>
+        <div class="big">Import pressure</div>
+        <div class="small">More market access for foreign dairy can push local prices down and squeeze margins.</div>
+        <div class="tagrow">
+          <span class="tag danger">Farm-gate price drop</span>
+          <span class="tag warn">SME dairy exits</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card col-4">
+      <div class="kpi">
+        <div class="muted">Primary social risk signal</div>
+        <div class="big">Rural income shock</div>
+        <div class="small">Smallholders often rely on milk cashflow; volatility can raise debt and distress sales.</div>
+        <div class="tagrow">
+          <span class="tag danger">Smallholder vulnerability</span>
+          <span class="tag warn">Job losses</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card col-6">
+      <h2>What “no facility registration requirement” can mean for dairy</h2>
+      <ul class="list">
+        <li><b>Weaker gatekeeping:</b> If facility registration is not allowed, Bangladesh loses a tool to pre-approve or de-list exporters based on compliance history.</li>
+        <li><b>Harder traceability:</b> Registration often supports audit trails; without it, investigating contamination or mislabeling can be slower.</li>
+        <li><b>Enforcement shifts downstream:</b> Instead of preventing risky shipments, regulators may need to rely more on border testing and market surveillance (usually more costly and less preventive).</li>
+        <li><b>Greater bargaining imbalance:</b> Bangladesh has fewer administrative levers to negotiate corrective actions with exporting facilities.</li>
+      </ul>
+      <div class="callout" style="margin-top:12px">
+        <b>Public health pathway:</b> Reduced preventive controls → higher probability of low-quality/non-compliant imports → greater risk of consumer harm (especially for children, who are major milk consumers).
+      </div>
+    </div>
+
+    <div class="card col-6">
+      <h2>Likely market outcomes for local dairy</h2>
+      <ul class="list">
+        <li><b>Farm-gate price suppression:</b> Cheaper imported milk powder/processed dairy can reduce demand for local raw milk or force lower buying prices.</li>
+        <li><b>Processor substitution:</b> Some processors shift from local raw milk to imported inputs (powder/fat) when imports become easier/cheaper.</li>
+        <li><b>Quality race pressure:</b> If imports compete mainly on price, local farmers may cut feed quality or veterinary spending, harming long-term productivity.</li>
+        <li><b>Industry consolidation:</b> Small farms and small processors are most likely to exit first; bigger players survive, reducing rural competition.</li>
+      </ul>
+      <div class="callout" style="margin-top:12px; border-left-color: rgba(255,77,77,.75); background: rgba(255,77,77,.10);">
+        <b>Worst-case loop:</b> Lower price → lower farm investment → lower yield/quality → even more processor dependence on imports.
+      </div>
+    </div>
+  </section>
+
+  <section id="farmers" class="grid">
+    <div class="card col-12">
+      <h2>How it can affect local farmers (plain-language)</h2>
+      <div class="grid" style="margin:0">
+        <div class="card col-6" style="box-shadow:none">
+          <h3>Income & debt</h3>
+          <ul class="list">
+            <li><b>Milk price drops</b> hit weekly cash flow immediately.</li>
+            <li>Farmers may <b>borrow more</b> to buy feed and medicine, raising default risk.</li>
+            <li>Households can reduce nutrition spending, including on their own children.</li>
+          </ul>
+        </div>
+        <div class="card col-6" style="box-shadow:none">
+          <h3>Costs & productivity</h3>
+          <ul class="list">
+            <li>If margins shrink, farmers may <b>switch to cheaper feed</b> → lower yields.</li>
+            <li>Less veterinary care can increase disease burden and fertility issues.</li>
+            <li>Quality problems (watered milk, contamination) may rise under financial stress.</li>
+          </ul>
+        </div>
+
+        <div class="card col-6" style="box-shadow:none">
+          <h3>Market access</h3>
+          <ul class="list">
+            <li>Processors may prefer imports for predictable supply and shelf-stable storage.</li>
+            <li>Collection centers could reduce procurement from smallholders first.</li>
+            <li>Farmers far from chilling infrastructure become more disadvantaged.</li>
+          </ul>
+        </div>
+
+        <div class="card col-6" style="box-shadow:none">
+          <h3>Employment & rural stability</h3>
+          <ul class="list">
+            <li>Dairy supports jobs in transport, feed, veterinary services, and retail.</li>
+            <li>Farm exits can create rural underemployment and migration pressure.</li>
+            <li>Women’s income from dairy-related work can decline in many communities.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="graphs" class="grid">
+    <div class="card col-12">
+      <h2>Scenario controls (edit to match your story)</h2>
+      <p class="muted">
+        Move the sliders to change the assumed “import pressure” and “oversight strength.” The charts update instantly.
+        Replace the sample assumptions in the code (search for <b>MODEL ASSUMPTIONS</b>) to reflect your own analysis.
+      </p>
+
+      <div class="controls">
+        <div class="ctrl">
+          <label for="importPressure">Import Pressure (higher = more imported dairy competing locally)</label>
+          <input id="importPressure" type="range" min="0" max="100" value="65" />
+          <div><b id="importPressureVal">65</b> / 100</div>
+        </div>
+
+        <div class="ctrl">
+          <label for="oversight">Oversight Strength (higher = stronger controls/testing/traceability)</label>
+          <input id="oversight" type="range" min="0" max="100" value="40" />
+          <div><b id="oversightVal">40</b> / 100</div>
+        </div>
+
+        <button class="btn" id="resetBtn">Reset</button>
+      </div>
+    </div>
+
+    <div class="card col-6">
+      <h2>1) Projected farm-gate milk price impact</h2>
+      <p class="small">
+        Example: higher import pressure tends to <b>push local prices down</b>. Stronger oversight can reduce unsafe/low-quality dumping
+        and support fairer competition.
+      </p>
+      <canvas id="priceChart" height="140"></canvas>
+    </div>
+
+    <div class="card col-6">
+      <h2>2) Smallholder profitability & exit risk</h2>
+      <p class="small">
+        When prices fall and costs stay high, <b>profitability shrinks</b> and more farmers may exit the sector.
+      </p>
+      <canvas id="profitExitChart" height="140"></canvas>
+    </div>
+
+    <div class="card col-12">
+      <h2>3) Public health & compliance risk (illustrative)</h2>
+      <p class="small">
+        This chart shows a simple “risk index” combining lower preventive controls with higher import volume.
+        It does <b>not</b> claim real-world incident rates—use it to communicate the mechanism.
+      </p>
+      <canvas id="riskChart" height="90"></canvas>
+    </div>
+  </section>
+
+  <section id="actions" class="grid">
+    <div class="card col-12">
+      <h2>Policy options to reduce harm (what you can list on the site)</h2>
+      <ul class="list">
+        <li><b>Strengthen border testing & market surveillance</b> if facility registration cannot be used (more sampling, faster lab turnaround).</li>
+        <li><b>Traceability requirements</b> (batch IDs, importer accountability, recall protocols) to compensate for weaker upstream registration tools.</li>
+        <li><b>Safeguard measures</b> aligned with trade rules: anti-dumping investigations, quality standards enforcement, and emergency restrictions when justified.</li>
+        <li><b>Support local farmers</b>: feed subsidies targeted to smallholders, chilling infrastructure, vet services, and fair procurement contracts.</li>
+        <li><b>Processor incentives</b> to source local milk (quality-based pricing, matching grants for cold chain and QA systems).</li>
+        <li><b>Consumer labeling</b> to distinguish reconstituted/import-derived dairy from fresh local milk where applicable.</li>
+      </ul>
+      <p class="muted" style="margin-top:10px">
+        If you want, you can add a “Sources” section for any official Bangladesh dairy statistics you use (BBS, DLS, etc.) and replace the sample chart data accordingly.
+      </p>
+    </div>
+  </section>
+
+  <footer class="wrap">
+    <div>
+      <b>How to customize quickly:</b>
+      <ol class="list">
+        <li>Search in this file for <b>MODEL ASSUMPTIONS</b> and replace the sample formulas.</li>
+        <li>Update the text in the “Text used” box if your document has more provisions.</li>
+        <li>Replace chart labels with your chosen years/months and plug in real data if available.</li>
+      </ol>
+      <div class="small" style="margin-top:12px">
+        Built as a single static HTML file (no backend needed). Works on GitHub Pages, Netlify, or any web hosting.
+      </div>
+    </div>
+  </footer>
+</main>
+
+<script>
+  // ============================================================
+  // MODEL ASSUMPTIONS (EDIT THESE TO MATCH YOUR ARGUMENT)
+  // ------------------------------------------------------------
+  // Sliders:
+  // - importPressure: 0..100 (higher -> more competitive imports)
+  // - oversight:      0..100 (higher -> stronger controls)
+  //
+  // These are illustrative relationships ONLY.
+  // Replace them with your own estimates or real data.
+  // ============================================================
+
+  const $ = (id) => document.getElementById(id);
+
+  const importPressureEl = $("importPressure");
+  const oversightEl = $("oversight");
+  const importPressureVal = $("importPressureVal");
+  const oversightVal = $("oversightVal");
+  const resetBtn = $("resetBtn");
+
+  function clamp(n, min, max){ return Math.max(min, Math.min(max, n)); }
+
+  // Base series (e.g., baseline milk price in BDT/liter across 6 periods)
+  const periods = ["T1", "T2", "T3", "T4", "T5", "T6"];
+
+  // "Baseline" before shock (sample)
+  const baselinePrice = [62, 63, 64, 64, 65, 66];
+
+  // Baseline profitability index (0..100) for smallholders (sample)
+  const baselineProfit = [55, 56, 57, 56, 58, 59];
+
+  // Baseline exit risk (0..100) (sample)
+  const baselineExitRisk = [18, 19, 20, 22, 23, 24];
+
+  // --- Charts
+  const priceCtx = $("priceChart");
+  const profitExitCtx = $("profitExitChart");
+  const riskCtx = $("riskChart");
+
+  const priceChart = new Chart(priceCtx, {
+    type: "line",
+    data: {
+      labels: periods,
+      datasets: [
+        { label: "Baseline (no added import shock)", data: baselinePrice, tension: 0.35 },
+        { label: "Scenario (with import pressure & oversight)", data: baselinePrice.slice(), tension: 0.35 }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { labels: { color: "#eaf0ff" } } },
+      scales: {
+        x: { ticks: { color: "#a9b6d6" }, grid: { color: "rgba(255,255,255,.06)" } },
+        y: { ticks: { color: "#a9b6d6" }, grid: { color: "rgba(255,255,255,.06)" }, title: { display:true, text:"BDT/liter (illustrative)", color:"#a9b6d6" } }
+      }
+    }
+  });
+
+  const profitExitChart = new Chart(profitExitCtx, {
+    type: "bar",
+    data: {
+      labels: periods,
+      datasets: [
+        { label: "Profitability Index (0–100)", data: baselineProfit.slice() },
+        { label: "Exit Risk (0–100)", data: baselineExitRisk.slice() }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: {
